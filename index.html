@@ -1,853 +1,114 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fast Student Record Lookup System | COMP 3305</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            brand: {
-              rose: '#e11d48',
-              indigo: '#4f46e5',
-              emerald: '#10b981',
-            }
-          }
-        }
-      }
-    };
-  </script>
-
-  <style>
-    /* Custom subtle grid background & smooth scrollbar */
-    .bg-grid-slate {
-      background-size: 28px 28px;
-      background-image: radial-gradient(circle, rgba(99, 102, 241, 0.08) 1px, transparent 1px);
-    }
-    .code-scroll::-webkit-scrollbar {
-      height: 8px;
-      width: 8px;
-    }
-    .code-scroll::-webkit-scrollbar-track {
-      background: #0f172a;
-    }
-    .code-scroll::-webkit-scrollbar-thumb {
-      background: #334155;
-      border-radius: 4px;
-    }
-    .code-scroll::-webkit-scrollbar-thumb:hover {
-      background: #475569;
-    }
-    @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.45); }
-      70% { box-shadow: 0 0 0 8px rgba(79, 70, 229, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
-    }
-    .active-mid-card {
-      animation: pulseRing 1.6s infinite;
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased bg-grid-slate selection:bg-indigo-600 selection:text-white">
-
-  <!-- Toast Notification Banner (Replaces alert()) -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
-
-  <!-- Top Navigation Header -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-wrap items-center justify-between py-3.5 gap-4">
-        <!-- Brand & Course Info -->
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-600 via-pink-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-rose-500/20 shrink-0">
-            <i class="fa-solid fa-bolt text-lg"></i>
-          </div>
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">
-                Fast Student Record Lookup System
-              </h1>
-              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
-                COMP 3305
-              </span>
-            </div>
-            <p class="text-xs text-slate-500 font-medium">
-              Analysis of Algorithms &bull; Presented by <span class="text-slate-700 font-semibold">Alex Hall</span> &amp; <span class="text-slate-700 font-semibold">Brandon Clark</span>
-            </p>
-          </div>
-        </div>
-
-        <!-- Navigation Links -->
-        <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto max-w-full pb-1 sm:pb-0">
-          <a href="#simulator" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:text-indigo-600 hover:bg-indigo-50/70 transition whitespace-nowrap">
-            <i class="fa-solid fa-play mr-1.5 text-indigo-500"></i>Interactive Demo
-          </a>
-          <a href="#mechanics" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:text-indigo-600 hover:bg-indigo-50/70 transition whitespace-nowrap">
-            <i class="fa-solid fa-diagram-project mr-1.5 text-rose-500"></i>Algorithm Mechanics
-          </a>
-          <a href="#benchmarks" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:text-indigo-600 hover:bg-indigo-50/70 transition whitespace-nowrap">
-            <i class="fa-solid fa-chart-line mr-1.5 text-emerald-600"></i>Big-O Benchmarks
-          </a>
-          <a href="#source-code" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:text-indigo-600 hover:bg-indigo-50/70 transition whitespace-nowrap">
-            <i class="fa-brands fa-python mr-1.5 text-amber-500"></i>Python Code
-          </a>
-        </nav>
-      </div>
+<body>
+  <header class="hero">
+    <div class="container">
+      <span class="pill">COMP 3305 Analysis of Algorithms</span>
+      <h1>Fast Student Record Lookup System</h1>
+      <p class="subtitle">
+        Using <strong>Merge Sort</strong> and <strong>Binary Search</strong> in Python to organize and retrieve student records fast.
+      </p>
+      <p class="meta">Presented by <strong>Alex Hall</strong> &amp; <strong>Brandon Clark</strong> &bull; Built with Python, Google Colab, big-O Library &amp; GitHub</p>
     </div>
   </header>
 
-  <!-- Hero Overview Banner -->
-  <section class="relative overflow-hidden bg-slate-900 text-white border-b border-slate-800">
-    <!-- Subtle Geometric Gradient Glow inspired by Slide 1 -->
-    <div class="absolute inset-0 opacity-25 pointer-events-none bg-gradient-to-tr from-rose-700 via-fuchsia-700 to-indigo-800"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 space-y-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-mono text-rose-200">
-            <span>Python</span>
-            <span>&bull;</span>
-            <span>Google Colab</span>
-            <span>&bull;</span>
-            <span>big-O Library</span>
-            <span>&bull;</span>
-            <span>GitHub</span>
-          </div>
-          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-            From Messy <span class="text-rose-400 font-mono">O(n)</span> Scans to Instant <span class="text-emerald-400 font-mono">O(log n)</span> Lookups.
-          </h2>
-          <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
-            Colleges store thousands of student records each semester as Python tuples <code class="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-300 font-mono text-xs">(Student ID, Student Name, Grade)</code>. Instead of slow row-by-row Linear Search, our pipeline organizes records once with <strong>Merge Sort</strong> (<code class="text-emerald-300 font-mono text-xs">O(n log n)</code>) and retrieves grades in microseconds using <strong>Binary Search</strong> (<code class="text-emerald-300 font-mono text-xs">O(log n)</code>).
-          </p>
-          <div class="pt-2 flex flex-wrap gap-3">
-            <a href="#simulator" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-lg shadow-indigo-600/30 transition">
-              <i class="fa-solid fa-terminal"></i> Launch Live Pipeline
-            </a>
-            <a href="#benchmarks" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-sm transition">
-              <i class="fa-solid fa-gauge-high text-emerald-400"></i> Explore 1M Record Benchmarks
-            </a>
-          </div>
-        </div>
+  <main class="container">
+    <!-- 01: Summary of the Project -->
+    <section id="summary" class="doc-card">
+      <span class="doc-badge">01 // Overview</span>
+      <h2>Summary of the Project</h2>
+      <p>
+        This project helped us organize and find student records fast using <strong>Merge Sort</strong> and
+        <strong>Binary Search</strong>. It was built with <strong>Python</strong>, the
+        <strong>big-O complexity calculator library</strong>, and <strong>GitHub</strong>.
+      </p>
+      <p>
+        Our main goal was to take a messy, out-of-order list of student records, reorganize them cleanly
+        by Student ID, and find any student's grade in just a few steps. Each student's data is stored as
+        a Python tuple with three values: <code>(Student ID, Student Name, Grade)</code>.
+      </p>
+    </section>
 
-        <!-- Quick Stat Cards -->
-        <div class="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-4">
-          <div class="p-4 rounded-2xl bg-slate-800/80 border border-slate-700/80 backdrop-blur-xs">
-            <div class="text-xs font-mono uppercase tracking-wider text-rose-400 mb-1">Step 1: Sort</div>
-            <div class="text-xl sm:text-2xl font-extrabold font-mono text-white">O(n log n)</div>
-            <p class="text-xs text-slate-400 mt-1">Merge Sort orders tuples by <code class="text-slate-200">ID</code> ascending.</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-slate-800/80 border border-slate-700/80 backdrop-blur-xs">
-            <div class="text-xs font-mono uppercase tracking-wider text-emerald-400 mb-1">Step 2: Search</div>
-            <div class="text-xl sm:text-2xl font-extrabold font-mono text-white">O(log n)</div>
-            <p class="text-xs text-slate-400 mt-1">Binary Search halves remaining records each step.</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-slate-800/80 border border-slate-700/80 backdrop-blur-xs">
-            <div class="text-xs font-mono uppercase tracking-wider text-indigo-400 mb-1">1,000,000 Records</div>
-            <div class="text-xl sm:text-2xl font-extrabold font-mono text-white">&le; 20 Checks</div>
-            <p class="text-xs text-slate-400 mt-1">Vs. up to 1,000,000 checks in Linear Search.</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-slate-800/80 border border-slate-700/80 backdrop-blur-xs">
-            <div class="text-xs font-mono uppercase tracking-wider text-amber-400 mb-1">Empirical Speed</div>
-            <div class="text-xl sm:text-2xl font-extrabold font-mono text-white">13 &mu;s</div>
-            <p class="text-xs text-slate-400 mt-1"><code class="text-slate-200">1.3E-05 sec</code> verified via Python <code class="text-slate-200">big-O</code>.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    <!-- 02: Motivation & Problem Statement -->
+    <section id="motivation" class="doc-card">
+      <span class="doc-badge">02 // Problem Statement</span>
+      <h2>Motivation &amp; Problem Statement</h2>
+      <p>
+        Many colleges and schools process thousands of student records every single semester. When a
+        roster is stored in an unsorted list, software must rely on <strong>Linear Search</strong>,
+        checking every student record one by one from top to bottom in <strong>O(n)</strong> time.
+      </p>
+      <ul class="doc-list">
+        <li>
+          <strong>The Bottleneck:</strong> On a dataset of 50,000 students, Linear Search may inspect up to
+          50,000 rows just to locate a single grade, slowing down the system when thousands of users query records at once.
+        </li>
+        <li>
+          <strong>Why Not Simple Sorts?</strong> Basic sorting methods like Bubble Sort or Selection Sort run in
+          <strong>O(n&sup2;)</strong> time, which gets very slow on large rosters.
+        </li>
+        <li>
+          <strong>Our Fix:</strong> Sort the records once using an <strong>O(n log n)</strong> algorithm (Merge Sort)
+          so every lookup after that runs in <strong>O(log n)</strong> time (Binary Search)—cutting 1,000,000 potential checks down to at most 20.
+        </li>
+      </ul>
+    </section>
 
-  <!-- Main Content Wrapper -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+    <!-- 03: Two-Step Solution & Interactive Demo -->
+    <section id="solution" class="doc-card">
+      <span class="doc-badge">03 // Architecture &amp; Interactive Demo</span>
+      <h2>Our Two-Step Solution</h2>
 
-    <!-- =================================================================== -->
-    <!-- SECTION 1: INTERACTIVE STUDENT RECORD SIMULATOR                     -->
-    <!-- =================================================================== -->
-    <section id="simulator" class="scroll-mt-24 space-y-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">
-            <i class="fa-solid fa-flask"></i> Live Algorithm Workbench
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Interactive Student Record Simulator
-          </h2>
-          <p class="text-sm text-slate-600 mt-1">
-            Inspect how Python tuples <code class="font-mono text-xs bg-slate-200/70 px-1.5 py-0.5 rounded">(ID, Name, Grade)</code> are sorted via Merge Sort before Binary Search can execute.
+      <div class="step-grid">
+        <div class="step-box">
+          <h3>Step 1 — Sorting (Merge Sort)</h3>
+          <p>
+            The program runs <strong>Merge Sort</strong> to arrange every student from the smallest ID number
+            to the largest ID number. It compares only index <code>0</code> (<code>left[i][0] &lt; right[j][0]</code>)
+            so the entire <code>(ID, Name, Grade)</code> tuple stays intact.
           </p>
         </div>
 
-        <!-- Dataset Management Controls -->
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="resetSampleDataset()" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold shadow-2xs transition cursor-pointer">
-            <i class="fa-solid fa-rotate-left mr-1.5 text-slate-500"></i>Reset Slide Sample (5)
-          </button>
-          <button onclick="shuffleRecords()" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold shadow-2xs transition cursor-pointer">
-            <i class="fa-solid fa-shuffle mr-1.5 text-rose-500"></i>Shuffle Order
-          </button>
-          <button onclick="generateBulkDataset(15)" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold shadow-2xs transition cursor-pointer">
-            <i class="fa-solid fa-layer-group mr-1.5 text-indigo-500"></i>Generate 15
-          </button>
-          <button onclick="generateBulkDataset(50)" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold shadow-2xs transition cursor-pointer">
-            <i class="fa-solid fa-database mr-1.5 text-emerald-600"></i>Generate 50
-          </button>
-        </div>
-      </div>
-
-      <!-- Add Tuple Bar -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
-        <form id="add-record-form" onsubmit="handleAddRecord(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-          <div class="sm:col-span-3">
-            <label for="input-id" class="block text-xs font-semibold text-slate-700 mb-1">Student ID (Integer)</label>
-            <input type="number" id="input-id" placeholder="e.g. 1028" required min="1" max="999999"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
-          </div>
-          <div class="sm:col-span-4">
-            <label for="input-name" class="block text-xs font-semibold text-slate-700 mb-1">Student Name</label>
-            <input type="text" id="input-name" placeholder="e.g. Riley" required maxlength="24"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
-          </div>
-          <div class="sm:col-span-3">
-            <label for="input-grade" class="block text-xs font-semibold text-slate-700 mb-1">Grade (0 - 100)</label>
-            <input type="number" id="input-grade" placeholder="e.g. 92" required min="0" max="100"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
-          </div>
-          <div class="sm:col-span-2">
-            <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition cursor-pointer">
-              <i class="fa-solid fa-plus mr-1"></i> Add Tuple
-            </button>
-          </div>
-        </form>
-      </div>
-
-      <!-- Two-Step Pipeline Control Panel -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- STEP 1: MERGE SORT CARD -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col justify-between space-y-4">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">
-                STEP 1 &bull; DIVIDE &amp; CONQUER
-              </span>
-              <span id="sort-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold">
-                <span class="w-2 h-2 rounded-full bg-amber-500"></span> Unsorted State
-              </span>
-            </div>
-            <h3 class="text-lg font-bold text-slate-900">Run Merge Sort <code class="text-sm font-mono text-rose-600">O(n log n)</code></h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1">
-              Recursively splits the list in half until sublists have 1 tuple, then merges them in ascending order by comparing <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">left[i][0] &lt; right[j][0]</code>.
-            </p>
-          </div>
-
-          <div class="space-y-3">
-            <div class="grid grid-cols-3 gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
-              <div>
-                <div class="text-[11px] font-medium text-slate-500">Records (n)</div>
-                <div id="stat-n" class="text-base font-extrabold font-mono text-slate-900">5</div>
-              </div>
-              <div>
-                <div class="text-[11px] font-medium text-slate-500">ID Comparisons</div>
-                <div id="stat-comparisons" class="text-base font-extrabold font-mono text-indigo-600">—</div>
-              </div>
-              <div>
-                <div class="text-[11px] font-medium text-slate-500">Est. Big-O Time</div>
-                <div id="stat-sort-time" class="text-base font-extrabold font-mono text-emerald-600">—</div>
-              </div>
-            </div>
-
-            <button id="btn-run-merge-sort" onclick="executeMergeSort()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-rose-600 to-indigo-600 hover:from-rose-500 hover:to-indigo-500 text-white font-bold text-sm shadow-md shadow-indigo-500/20 transition flex items-center justify-center gap-2 cursor-pointer">
-              <i class="fa-solid fa-arrow-down-1-9"></i>
-              <span>Execute Merge Sort on Records</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- STEP 2: BINARY SEARCH CARD -->
-        <div id="binary-search-panel" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col justify-between space-y-4 relative transition">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
-                STEP 2 &bull; LOGARITHMIC LOOKUP
-              </span>
-              <span id="search-guard-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold">
-                <i class="fa-solid fa-lock text-[10px]"></i> Requires Sorted List
-              </span>
-            </div>
-            <h3 class="text-lg font-bold text-slate-900">Run Binary Search <code class="text-sm font-mono text-emerald-600">O(log n)</code></h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1">
-              Sets <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">low = 0</code> and <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">high = n - 1</code>, checks <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">mid = (low + high) // 2</code>, and discards half the list every iteration.
-            </p>
-          </div>
-
-          <div class="space-y-3">
-            <div class="flex flex-col sm:flex-row gap-2">
-              <div class="flex-1">
-                <label for="target-id-input" class="sr-only">Target Student ID</label>
-                <div class="relative">
-                  <span class="absolute inset-y-0 left-3 flex items-center text-slate-400 text-xs font-mono">ID:</span>
-                  <input type="number" id="target-id-input" value="1042" placeholder="Target Student ID"
-                    class="w-full pl-9 pr-3 py-3 rounded-xl border border-slate-300 font-mono text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-                </div>
-              </div>
-              <button id="btn-run-binary-search" onclick="executeBinarySearch()" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2 cursor-pointer">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <span>Binary Search</span>
-              </button>
-            </div>
-
-            <!-- Search Result Console Output -->
-            <div id="search-output-box" class="p-3 rounded-xl bg-slate-900 text-slate-200 font-mono text-xs border border-slate-800 min-h-[58px] flex flex-col justify-center">
-              <span class="text-slate-400">&gt; Waiting for Step 1 (Merge Sort) before searching...</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Visual Array / Tuple Cards Display -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <div>
-            <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <i class="fa-solid fa-table-list text-indigo-600"></i>
-              <span>Live Memory Array: <code class="font-mono text-xs text-indigo-700">students</code> List of Tuples</span>
-            </h4>
-            <p class="text-xs text-slate-500 mt-0.5">
-              Click any student card below to populate the Target ID search box.
-            </p>
-          </div>
-          <!-- Legend for Binary Search Pointers -->
-          <div class="flex flex-wrap items-center gap-3 text-xs font-medium">
-            <span class="inline-flex items-center gap-1.5">
-              <span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 font-mono font-bold text-[10px]">LOW</span> Left Bound
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-              <span class="px-1.5 py-0.5 rounded bg-indigo-600 text-white font-mono font-bold text-[10px]">MID</span> Middle Check
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-              <span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 font-mono font-bold text-[10px]">HIGH</span> Right Bound
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-              <span class="w-3 h-3 rounded bg-slate-200 border border-slate-300 inline-block"></span> Discarded Half
-            </span>
-          </div>
-        </div>
-
-        <!-- Tuple Cards Grid -->
-        <div id="records-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
-          <!-- Dynamically populated by JS -->
-        </div>
-
-        <!-- Step-by-Step Trace Log (Divide & Conquer + Binary Search Steps) -->
-        <div id="trace-wrapper" class="hidden pt-3 border-t border-slate-100 space-y-3">
-          <div class="flex items-center justify-between">
-            <h5 id="trace-title" class="text-xs font-bold uppercase tracking-wider text-slate-700">
-              Algorithm Execution Trace
-            </h5>
-            <div id="search-step-controls" class="hidden flex items-center gap-2">
-              <button onclick="stepBinaryTrace(-1)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">
-                <i class="fa-solid fa-chevron-left"></i> Prev Step
-              </button>
-              <span id="step-indicator" class="text-xs font-mono font-bold text-indigo-600">Step 1 / 1</span>
-              <button onclick="stepBinaryTrace(1)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">
-                Next Step <i class="fa-solid fa-chevron-right"></i>
-              </button>
-            </div>
-          </div>
-          <div id="trace-steps-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-64 overflow-y-auto pr-1">
-            <!-- Trace steps rendered here -->
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SECTION 2: ALGORITHM MECHANICS & COMPARISON                         -->
-    <!-- =================================================================== -->
-    <section id="mechanics" class="scroll-mt-24 space-y-6">
-      <div>
-        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-rose-600 mb-1">
-          <i class="fa-solid fa-gears"></i> Theoretical Analysis
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          Why Merge Sort &amp; Binary Search Were Paired
-        </h2>
-        <p class="text-sm text-slate-600 mt-1 max-w-3xl">
-          Binary Search has one strict rule: it cannot work on an unsorted list. Pairing an <code class="font-mono text-xs bg-slate-200/70 px-1.5 py-0.5 rounded">O(n log n)</code> sort with <code class="font-mono text-xs bg-slate-200/70 px-1.5 py-0.5 rounded">O(log n)</code> search eliminates <code class="font-mono text-xs bg-slate-200/70 px-1.5 py-0.5 rounded">O(n)</code> bottlenecks when thousands of users query student grades simultaneously.
-        </p>
-      </div>
-
-      <!-- Interactive Mechanics Tabs -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-        <div class="flex border-b border-slate-200 bg-slate-50/70 overflow-x-auto">
-          <button onclick="switchMechanicsTab('merge')" id="tab-btn-merge" class="mechanics-tab px-5 py-3.5 text-xs sm:text-sm font-bold border-b-2 border-indigo-600 text-indigo-600 bg-white whitespace-nowrap cursor-pointer">
-            1. Merge Sort vs. Alternatives
-          </button>
-          <button onclick="switchMechanicsTab('binary')" id="tab-btn-binary" class="mechanics-tab px-5 py-3.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap cursor-pointer">
-            2. Binary Search vs. Linear Search
-          </button>
-          <button onclick="switchMechanicsTab('complexity')" id="tab-btn-complexity" class="mechanics-tab px-5 py-3.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap cursor-pointer">
-            3. Full Time &amp; Space Matrix
-          </button>
-        </div>
-
-        <!-- Tab 1 Content: Merge Sort -->
-        <div id="tab-panel-merge" class="p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div class="p-5 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase text-emerald-700">Selected Algorithm</span>
-              <span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-mono text-xs font-bold">O(n log n)</span>
-            </div>
-            <h3 class="text-lg font-extrabold text-slate-900">Merge Sort (Divide &amp; Conquer)</h3>
-            <ul class="text-xs sm:text-sm text-slate-700 space-y-2 pt-1">
-              <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Guaranteed Speed:</strong> Best, Average, and Worst-case time are all strictly <code class="font-mono">O(n log n)</code>.</li>
-              <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Tuple Integrity:</strong> Compares index <code class="font-mono">[0]</code> (Student ID) while moving the entire <code class="font-mono">(ID, Name, Grade)</code> tuple intact.</li>
-              <li><i class="fa-solid fa-circle-info text-emerald-600 mr-1.5"></i><strong>Space Trade-off:</strong> Uses <code class="font-mono">O(n)</code> auxiliary memory for temporary left/right sublists during merging.</li>
-            </ul>
-          </div>
-
-          <div class="p-5 rounded-xl bg-rose-50/50 border border-rose-200/80 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase text-rose-700">Rejected Alternative</span>
-              <span class="px-2 py-0.5 rounded bg-rose-600 text-white font-mono text-xs font-bold">O(n&sup2;)</span>
-            </div>
-            <h3 class="text-lg font-extrabold text-slate-900">Bubble &amp; Selection Sort</h3>
-            <ul class="text-xs sm:text-sm text-slate-700 space-y-2 pt-1">
-              <li><i class="fa-solid fa-xmark text-rose-600 mr-1.5"></i><strong>Quadratic Slowdown:</strong> Nested loops compare elements repeatedly in <code class="font-mono">O(n&sup2;)</code> time.</li>
-              <li><i class="fa-solid fa-xmark text-rose-600 mr-1.5"></i><strong>Fails at Scale:</strong> On 50,000 student records, <code class="font-mono">n&sup2;</code> requires up to 2.5 billion operations vs. ~780,000 for Merge Sort.</li>
-            </ul>
-          </div>
-
-          <div class="p-5 rounded-xl bg-amber-50/50 border border-amber-200/80 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase text-amber-700">Risky Alternative</span>
-              <span class="px-2 py-0.5 rounded bg-amber-600 text-white font-mono text-xs font-bold">O(n&sup2;) Worst</span>
-            </div>
-            <h3 class="text-lg font-extrabold text-slate-900">Quicksort</h3>
-            <ul class="text-xs sm:text-sm text-slate-700 space-y-2 pt-1">
-              <li><i class="fa-solid fa-triangle-exclamation text-amber-600 mr-1.5"></i><strong>Pivot Vulnerability:</strong> While average case is <code class="font-mono">O(n log n)</code>, poor pivot choices on already-sorted or reverse-sorted IDs degrade Quicksort to <code class="font-mono">O(n&sup2;)</code>.</li>
-              <li><i class="fa-solid fa-shield-halved text-amber-600 mr-1.5"></i><strong>Predictability Wins:</strong> Merge Sort never slows down in the worst case.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Tab 2 Content: Binary Search -->
-        <div id="tab-panel-binary" class="hidden p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="p-5 rounded-xl bg-indigo-50/60 border border-indigo-200 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-lg font-extrabold text-slate-900">Binary Search ("Dictionary Method")</h3>
-              <span class="px-2.5 py-1 rounded bg-indigo-600 text-white font-mono text-xs font-bold">O(log n)</span>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-              Just like opening a paper dictionary directly to the middle instead of reading from page 1, Binary Search evaluates <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-indigo-200">mid = (low + high) // 2</code> and eliminates 50% of remaining records on every comparison.
-            </p>
-            <div class="grid grid-cols-2 gap-3 pt-1">
-              <div class="p-3 rounded-lg bg-white border border-indigo-100">
-                <div class="text-xs text-slate-500">1,000,000 Students</div>
-                <div class="text-lg font-extrabold font-mono text-indigo-700">&le; 20 Checks</div>
-              </div>
-              <div class="p-3 rounded-lg bg-white border border-indigo-100">
-                <div class="text-xs text-slate-500">Extra Memory</div>
-                <div class="text-lg font-extrabold font-mono text-emerald-600">O(1) Space</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-lg font-extrabold text-slate-900">Linear Search (Unsorted Scan)</h3>
-              <span class="px-2.5 py-1 rounded bg-slate-700 text-white font-mono text-xs font-bold">O(n)</span>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-              Without sorting first, the computer must inspect every student tuple one by one from index <code class="font-mono text-xs">0</code> to <code class="font-mono text-xs">n - 1</code>.
-            </p>
-            <div class="grid grid-cols-2 gap-3 pt-1">
-              <div class="p-3 rounded-lg bg-white border border-slate-200">
-                <div class="text-xs text-slate-500">50,000 Students</div>
-                <div class="text-lg font-extrabold font-mono text-rose-600">50,000 Checks</div>
-              </div>
-              <div class="p-3 rounded-lg bg-white border border-slate-200">
-                <div class="text-xs text-slate-500">1,000,000 Students</div>
-                <div class="text-lg font-extrabold font-mono text-rose-600">1,000,000 Checks</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tab 3 Content: Complexity Matrix -->
-        <div id="tab-panel-complexity" class="hidden p-6 overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead>
-              <tr class="border-b border-slate-200 text-slate-500 uppercase text-[11px] tracking-wider">
-                <th class="py-3 px-4 font-bold">Algorithm</th>
-                <th class="py-3 px-4 font-bold">Best Case</th>
-                <th class="py-3 px-4 font-bold">Average Case</th>
-                <th class="py-3 px-4 font-bold">Worst Case</th>
-                <th class="py-3 px-4 font-bold">Space Complexity</th>
-                <th class="py-3 px-4 font-bold">Notes</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 font-mono">
-              <tr class="bg-rose-50/30">
-                <td class="py-3.5 px-4 font-sans font-bold text-slate-900">Merge Sort</td>
-                <td class="py-3.5 px-4 text-emerald-700 font-semibold">O(n log n)</td>
-                <td class="py-3.5 px-4 text-emerald-700 font-semibold">O(n log n)</td>
-                <td class="py-3.5 px-4 text-emerald-700 font-semibold">O(n log n)</td>
-                <td class="py-3.5 px-4 text-amber-700 font-semibold">O(n)</td>
-                <td class="py-3.5 px-4 font-sans text-xs text-slate-600">Temporary lists hold split halves during merging.</td>
-              </tr>
-              <tr class="bg-indigo-50/30">
-                <td class="py-3.5 px-4 font-sans font-bold text-slate-900">Binary Search</td>
-                <td class="py-3.5 px-4 text-emerald-700 font-semibold">O(1)</td>
-                <td class="py-3.5 px-4 text-indigo-700 font-semibold">O(log n)</td>
-                <td class="py-3.5 px-4 text-indigo-700 font-semibold">O(log n)</td>
-                <td class="py-3.5 px-4 text-emerald-700 font-semibold">O(1)</td>
-                <td class="py-3.5 px-4 font-sans text-xs text-slate-600">Iterative <code class="font-mono">while</code> loop uses only 3 pointer variables.</td>
-              </tr>
-              <tr>
-                <td class="py-3.5 px-4 font-sans font-semibold text-slate-700">Linear Search</td>
-                <td class="py-3.5 px-4 text-slate-600">O(1)</td>
-                <td class="py-3.5 px-4 text-rose-600">O(n)</td>
-                <td class="py-3.5 px-4 text-rose-600">O(n)</td>
-                <td class="py-3.5 px-4 text-slate-600">O(1)</td>
-                <td class="py-3.5 px-4 font-sans text-xs text-slate-500">Baseline unsorted scan; too slow for large rosters.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SECTION 3: BIG-O COMPLEXITY CALCULATOR & BENCHMARKS                 -->
-    <!-- =================================================================== -->
-    <section id="benchmarks" class="scroll-mt-24 space-y-6">
-      <div>
-        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-600 mb-1">
-          <i class="fa-solid fa-chart-area"></i> Empirical Verification
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          Python <code class="font-mono text-xl sm:text-2xl text-indigo-600">big-O</code> Calculator &amp; Scalability Simulator
-        </h2>
-        <p class="text-sm text-slate-600 mt-1 max-w-3xl">
-          Explore the exact empirical runtime equations generated by feeding up to <strong>50,000</strong> random student records into Merge Sort and <strong>1,000,000</strong> sorted records into Binary Search.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Interactive N-Scale Calculator -->
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between space-y-6">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <label for="n-slider" class="text-xs font-bold uppercase tracking-wider text-slate-700">
-                Dataset Size (N Students)
-              </label>
-              <span id="n-display-badge" class="px-3 py-1 rounded-full bg-indigo-600 text-white font-mono text-sm font-bold">
-                50,000
-              </span>
-            </div>
-
-            <input type="range" id="n-slider" min="5" max="1000000" step="5" value="50000" oninput="updateBenchmarkCalculator(this.value)"
-              class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600" />
-
-            <!-- Quick Preset Buttons -->
-            <div class="grid grid-cols-4 gap-2">
-              <button onclick="setSliderPreset(5)" class="py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-xs font-mono font-semibold text-slate-700 transition cursor-pointer">5</button>
-              <button onclick="setSliderPreset(1000)" class="py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-xs font-mono font-semibold text-slate-700 transition cursor-pointer">1,000</button>
-              <button onclick="setSliderPreset(50000)" class="py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-xs font-mono font-semibold text-slate-700 transition cursor-pointer">50,000</button>
-              <button onclick="setSliderPreset(1000000)" class="py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-xs font-mono font-semibold text-slate-700 transition cursor-pointer">1,000,000</button>
-            </div>
-          </div>
-
-          <!-- Empirical Formula Readouts -->
-          <div class="space-y-3">
-            <!-- Merge Sort Empirical Card -->
-            <div class="p-4 rounded-xl bg-slate-900 text-white space-y-1.5">
-              <div class="flex items-center justify-between text-xs">
-                <span class="text-rose-400 font-bold">Merge Sort (Linearithmic)</span>
-                <span class="font-mono text-slate-400">O(n log n)</span>
-              </div>
-              <div id="calc-merge-time" class="text-xl font-extrabold font-mono text-emerald-400">
-                0.3052 sec
-              </div>
-              <div class="text-[11px] font-mono text-slate-400 break-all">
-                time = 0.00011 + 3.9E-07 * n * log2(n)
-              </div>
-            </div>
-
-            <!-- Binary Search vs Linear Search Comparison -->
-            <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200 space-y-2">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-indigo-900">Worst-Case Lookup Checks</span>
-                <span class="font-mono text-indigo-700 font-semibold">Binary vs. Linear</span>
-              </div>
-              <div class="flex items-baseline justify-between">
-                <div>
-                  <span id="calc-binary-checks" class="text-2xl font-extrabold font-mono text-indigo-700">16</span>
-                  <span class="text-xs font-semibold text-indigo-800 ml-1">checks (Binary)</span>
-                </div>
-                <div class="text-right">
-                  <span id="calc-linear-checks" class="text-sm font-bold font-mono text-rose-600 line-through">50,000</span>
-                  <span class="text-[11px] text-slate-600 block">Linear checks</span>
-                </div>
-              </div>
-              <div class="text-[11px] text-slate-600 pt-1 border-t border-indigo-200/70">
-                Measured Binary Search execution: <strong class="font-mono text-slate-900">1.3E-05 sec</strong> (13 &mu;s — near-constant timer floor).
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Visual Comparison Bar Chart & Findings -->
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between space-y-6">
-          <div>
-            <h3 class="text-base font-bold text-slate-900">Operations Growth: Binary Search <code class="font-mono text-xs text-indigo-600">O(log2 n)</code> vs. Linear Search <code class="font-mono text-xs text-rose-600">O(n)</code></h3>
-            <p class="text-xs text-slate-500 mt-0.5">Visualizing how dramatically halving the search space reduces comparisons as student enrollment scales.</p>
-          </div>
-
-          <!-- Dynamic Visual Bars -->
-          <div class="space-y-5 my-auto">
-            <!-- Binary Search Bar -->
-            <div class="space-y-1.5">
-              <div class="flex justify-between text-xs font-semibold">
-                <span class="text-indigo-700 flex items-center gap-1.5">
-                  <i class="fa-solid fa-bolt"></i> Binary Search (Sorted) &mdash; <span id="bar-binary-label" class="font-mono">16 operations</span>
-                </span>
-                <span id="speedup-badge" class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono text-[11px] font-bold">
-                  3,125x fewer checks
-                </span>
-              </div>
-              <div class="w-full h-7 bg-slate-100 rounded-xl overflow-hidden p-1 border border-slate-200">
-                <div id="bar-binary-fill" class="h-full bg-gradient-to-r from-indigo-600 to-emerald-500 rounded-lg transition-all duration-300" style="width: 3%;"></div>
-              </div>
-            </div>
-
-            <!-- Linear Search Bar -->
-            <div class="space-y-1.5">
-              <div class="flex justify-between text-xs font-semibold">
-                <span class="text-rose-700 flex items-center gap-1.5">
-                  <i class="fa-solid fa-turtle"></i> Linear Search (Unsorted) &mdash; <span id="bar-linear-label" class="font-mono">50,000 operations</span>
-                </span>
-                <span class="text-slate-400 font-mono text-[11px]">100% of roster</span>
-              </div>
-              <div class="w-full h-7 bg-slate-100 rounded-xl overflow-hidden p-1 border border-slate-200">
-                <div id="bar-linear-fill" class="h-full bg-gradient-to-r from-rose-500 to-amber-500 rounded-lg transition-all duration-300" style="width: 100%;"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Slide 11 Official Benchmark Takeaways -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-slate-100 text-xs">
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div class="font-bold text-slate-900 mb-1"><i class="fa-solid fa-flask-vial text-rose-500 mr-1.5"></i>Merge Sort Test (Up to 50,000)</div>
-              <p class="text-slate-600 leading-relaxed">
-                The Python <code class="font-mono text-slate-800">big-O</code> library classified our implementation as <strong>Linearithmic</strong> (<code class="font-mono text-indigo-700">0.00011 + 3.9E-07*n*log(n)</code>), proving consistent <code class="font-mono">O(n log n)</code> scaling.
-              </p>
-            </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div class="font-bold text-slate-900 mb-1"><i class="fa-solid fa-stopwatch text-emerald-600 mr-1.5"></i>Binary Search Test (Up to 1,000,000)</div>
-              <p class="text-slate-600 leading-relaxed">
-                Theoretical worst-case is <code class="font-mono text-indigo-700">O(log n)</code> (20 checks max). Execution finished in <code class="font-mono text-slate-800">1.3E-05 sec</code> (13 microseconds), registering as near-constant speed.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SECTION 4: PYTHON SOURCE CODE VIEWER & WALKTHROUGH                  -->
-    <!-- =================================================================== -->
-    <section id="source-code" class="scroll-mt-24 space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">
-            <i class="fa-brands fa-python"></i> Implementation &amp; Walkthrough
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Python Source Code &amp; Line-by-Line Breakdown
-          </h2>
-          <p class="text-sm text-slate-600 mt-1">
-            Click any highlighted code concept on the right to inspect how tuple indexing and pointer boundaries work in Python.
+        <div class="step-box">
+          <h3>Step 2 — Searching (Binary Search)</h3>
+          <p>
+            Once the list is sorted, the program runs <strong>Binary Search</strong> to jump directly to a
+            target Student ID and print their grade using <code>low</code>, <code>mid = (low + high) // 2</code>,
+            and <code>high</code> pointers.
           </p>
         </div>
-
-        <button onclick="copyPythonCode()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shadow-xs transition self-start sm:self-auto cursor-pointer">
-          <i class="fa-regular fa-copy"></i> Copy Full Python Script
-        </button>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Code Block Container -->
-        <div class="lg:col-span-7 bg-slate-950 rounded-2xl border border-slate-800 shadow-lg overflow-hidden">
-          <div class="flex items-center justify-between px-4 py-3 bg-slate-900 border-b border-slate-800">
-            <div class="flex items-center gap-2">
-              <span class="w-3 h-3 rounded-full bg-rose-500"></span>
-              <span class="w-3 h-3 rounded-full bg-amber-400"></span>
-              <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-              <span class="ml-2 text-xs font-mono text-slate-400">student_record_lookup.py</span>
-            </div>
-            <span class="text-[11px] font-mono text-slate-500">Python 3 &bull; Google Colab</span>
-          </div>
-
-          <pre id="python-code-display" class="p-4 sm:p-5 text-xs sm:text-[13px] font-mono leading-relaxed text-slate-200 overflow-x-auto code-scroll"><code><span class="text-slate-500"># 1. MERGE SORT — O(n log n)</span>
-<span class="text-indigo-400 font-semibold">def</span> <span class="text-sky-300">merge_sort</span>(students):
-    <span id="code-basecase" class="rounded px-1 transition-colors"><span class="text-indigo-400">if</span> <span class="text-amber-300">len</span>(students) &lt;= <span class="text-emerald-400">1</span>:
-        <span class="text-indigo-400">return</span> students</span>
-
-    <span id="code-midpoint" class="rounded px-1 transition-colors">mid = <span class="text-amber-300">len</span>(students) // <span class="text-emerald-400">2</span></span>
-    left_half = merge_sort(students[:mid])
-    right_half = merge_sort(students[mid:])
-    <span class="text-indigo-400">return</span> merge(left_half, right_half)
-
-
-<span class="text-indigo-400 font-semibold">def</span> <span class="text-sky-300">merge</span>(left, right):
-    sorted_list = []
-    i = j = <span class="text-emerald-400">0</span>
-
-    <span class="text-indigo-400">while</span> i &lt; <span class="text-amber-300">len</span>(left) <span class="text-indigo-400">and</span> j &lt; <span class="text-amber-300">len</span>(right):
-        <span id="code-tuple-cmp" class="rounded px-1 transition-colors"><span class="text-indigo-400">if</span> left[i][<span class="text-emerald-400">0</span>] &lt; right[j][<span class="text-emerald-400">0</span>]:
-            sorted_list.append(left[i])
-            i += <span class="text-emerald-400">1</span></span>
-        <span class="text-indigo-400">else</span>:
-            sorted_list.append(right[j])
-            j += <span class="text-emerald-400">1</span>
-
-    <span id="code-extend" class="rounded px-1 transition-colors">sorted_list.extend(left[i:])
-    sorted_list.extend(right[j:])</span>
-    <span class="text-indigo-400">return</span> sorted_list
-
-
-<span class="text-slate-500"># 2. BINARY SEARCH — O(log n)</span>
-<span class="text-indigo-400 font-semibold">def</span> <span class="text-sky-300">binary_search</span>(sorted_students, target_id):
-    low = <span class="text-emerald-400">0</span>
-    high = <span class="text-amber-300">len</span>(sorted_students) - <span class="text-emerald-400">1</span>
-
-    <span class="text-indigo-400">while</span> low &lt;= high:
-        <span id="code-bs-mid" class="rounded px-1 transition-colors">mid = (low + high) // <span class="text-emerald-400">2</span>
-        current_id = sorted_students[mid][<span class="text-emerald-400">0</span>]</span>
-
-        <span class="text-indigo-400">if</span> current_id == target_id:
-            <span class="text-indigo-400">return</span> sorted_students[mid]
-        <span id="code-bs-pointers" class="rounded px-1 transition-colors"><span class="text-indigo-400">elif</span> current_id &lt; target_id:
-            low = mid + <span class="text-emerald-400">1</span>
-        <span class="text-indigo-400">else</span>:
-            high = mid - <span class="text-emerald-400">1</span></span>
-
-    <span class="text-indigo-400">return</span> <span class="text-rose-400">None</span></code></pre>
-        </div>
-
-        <!-- Interactive Walkthrough Cards -->
-        <div class="lg:col-span-5 space-y-3">
-          <div onclick="highlightCodeSection('code-basecase', this)" class="walkthrough-card p-4 rounded-xl bg-white border-2 border-indigo-500 shadow-xs cursor-pointer transition">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-bold text-indigo-700 uppercase">1. Stopping the Recursion</span>
-              <code class="text-[11px] font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">len(students) &lt;= 1</code>
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              Tells <code class="font-mono">merge_sort</code> to stop splitting once a sublist has 1 student tuple left. A list with 1 item is already sorted by definition.
-            </p>
-          </div>
-
-          <div onclick="highlightCodeSection('code-midpoint', this)" class="walkthrough-card p-4 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 shadow-2xs cursor-pointer transition">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-bold text-slate-800 uppercase">2. Integer Midpoint Split</span>
-              <code class="text-[11px] font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">len(students) // 2</code>
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              Uses Python floor division (<code class="font-mono">//</code>) so the slice index is always a clean whole integer.
-            </p>
-          </div>
-
-          <div onclick="highlightCodeSection('code-tuple-cmp', this)" class="walkthrough-card p-4 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 shadow-2xs cursor-pointer transition">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-bold text-slate-800 uppercase">3. Tuple Indexing &amp; Integrity</span>
-              <code class="text-[11px] font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">left[i][0] &lt; right[j][0]</code>
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              Inspects index <code class="font-mono">[0]</code> (the numeric Student ID) for comparison, but appends the entire <code class="font-mono">(ID, Name, Grade)</code> tuple so student grades never get detached from their owner.
-            </p>
-          </div>
-
-          <div onclick="highlightCodeSection('code-bs-mid', this)" class="walkthrough-card p-4 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 shadow-2xs cursor-pointer transition">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-bold text-slate-800 uppercase">4. Checking Middle Student ID</span>
-              <code class="text-[11px] font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">sorted_students[mid][0]</code>
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              Computes <code class="font-mono">mid = (low + high) // 2</code> and reads index <code class="font-mono">[0]</code> of the middle tuple. If matched, returns the complete tuple <code class="font-mono">(1042, 'Jordan', 88)</code>.
-            </p>
-          </div>
-
-          <div onclick="highlightCodeSection('code-bs-pointers', this)" class="walkthrough-card p-4 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 shadow-2xs cursor-pointer transition">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-bold text-slate-800 uppercase">5. Discarding Half the List</span>
-              <code class="text-[11px] font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">low = mid + 1 / high = mid - 1</code>
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              If <code class="font-mono">current_id &lt; target_id</code>, shifts <code class="font-mono">low</code> right to ignore the entire left half. Otherwise shifts <code class="font-mono">high</code> left to discard the right half.
-            </p>
+      <!-- Interactive Simulator -->
+      <div class="simulator-box">
+        <div class="sim-controls">
+          <button id="btn-sort" class="btn btn-primary">1. Run Merge Sort</button>
+          <button id="btn-shuffle" class="btn btn-secondary">Shuffle Records</button>
+          <div class="search-group">
+            <input type="number" id="target-id" placeholder="Enter Student ID (e.g. 1042)" value="1042" />
+            <button id="btn-search" class="btn btn-accent">2. Run Binary Search</button>
           </div>
         </div>
+        <p id="status-banner" class="status-banner">Status: Unsorted list loaded. Run Merge Sort before searching.</p>
+        <div id="records-grid" class="records-grid"></div>
       </div>
     </section>
 
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-      <div>
-        <span class="font-bold text-white">Fast Student Record Lookup System</span> &bull; COMP 3305 Analysis of Algorithms
-      </div>
-      <div>
-        Presented by <span class="text-slate-200 font-semibold">Alex Hall</span> &amp; <span class="text-slate-200 font-semibold">Brandon Clark</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- =================================================================== -->
-  <!-- INTERACTIVE APPLICATION LOGIC                                       -->
-  <!-- =================================================================== -->
-  <script>
-    // Exact initial dataset from Slide 11
-    const INITIAL_SAMPLE_RECORDS = [
-      { id: 1042, name: 'Jordan', grade: 88 },
-      { id: 1015, name: 'Taylor', grade: 94 },
-      { id: 1089, name: 'Alex', grade: 91 },
-      { id: 1003, name: 'Morgan', grade: 79 },
-      { id: 1056, name: 'Casey', grade: 85 }
-    ];
-
-    const SAMPLE_NAMES = [
-      'Jordan', 'Taylor', 'Alex', 'Morgan', 'Casey', 'Riley', 'Avery', 'Quinn',
-      'Cameron', 'Drew', 'Skyler', 'Parker', 'Reese', 'Rowan', 'Hayden', 'Dakota',
-      'Emerson', 'Finley', 'Harper', 'Kai', 'Logan', 'Peyton', 'Sage', 'Tatum'
-    ];
-
-    // Application State
-    let records = [];
-    let isSorted = false;
-    let mergeTraceLogs = [];
-    let binarySearchFrames = [];
-    let currentBinaryFrameIdx = 0;
-
-    // Raw Python code for clipboard copy
-    const RAW_PYTHON_CODE = `# 1. MERGE SORT
-def merge_sort(students):
-    if len(students) <= 1:
+    <!-- 04: Python Code Walkthrough -->
+    <section id="code" class="doc-card">
+      <span class="doc-badge">04 // Python Implementation</span>
+      <h2>Code Explanation (<code>student_lookup.py</code>)</h2>
+      <p>
+        The complete Python script is separated into <code>student_lookup.py</code> so it can be run directly in Python or Google Colab.
+      </p>
+      <pre><code>def merge_sort(students):
+    if len(students) &lt;= 1:
         return students
     mid = len(students) // 2
     left_half = merge_sort(students[:mid])
@@ -857,8 +118,8 @@ def merge_sort(students):
 def merge(left, right):
     sorted_list = []
     i = j = 0
-    while i < len(left) and j < len(right):
-        if left[i][0] < right[j][0]:
+    while i &lt; len(left) and j &lt; len(right):
+        if left[i][0] &lt; right[j][0]:
             sorted_list.append(left[i])
             i += 1
         else:
@@ -868,558 +129,112 @@ def merge(left, right):
     sorted_list.extend(right[j:])
     return sorted_list
 
-# 2. BINARY SEARCH
 def binary_search(sorted_students, target_id):
     low = 0
     high = len(sorted_students) - 1
-    while low <= high:
+    while low &lt;= high:
         mid = (low + high) // 2
         current_id = sorted_students[mid][0]
         if current_id == target_id:
             return sorted_students[mid]
-        elif current_id < target_id:
+        elif current_id &lt; target_id:
             low = mid + 1
         else:
             high = mid - 1
-    return None`;
+    return None</code></pre>
+    </section>
+  </main>
 
-    // Custom Toast Notification (replaces alert)
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const styles = {
-        info: 'bg-slate-900 text-white border-slate-700',
-        success: 'bg-emerald-900 text-emerald-50 border-emerald-700',
-        warning: 'bg-rose-900 text-rose-50 border-rose-700'
-      };
-      const icons = {
-        info: 'fa-circle-info text-indigo-400',
-        success: 'fa-circle-check text-emerald-400',
-        warning: 'fa-triangle-exclamation text-rose-400'
-      };
+  <script>
+    const initialRecords = [
+      { id: 1042, name: "Jordan", grade: 88 },
+      { id: 1015, name: "Taylor", grade: 94 },
+      { id: 1089, name: "Alex", grade: 91 },
+      { id: 1003, name: "Morgan", grade: 79 },
+      { id: 1056, name: "Casey", grade: 85 }
+    ];
 
-      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-xl text-xs font-medium transition-all duration-300 transform translate-y-2 opacity-0 ${styles[type] || styles.info}`;
-      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-sm"></i><span>${message}</span>`;
-      container.appendChild(toast);
+    let records = [...initialRecords];
+    let isSorted = false;
 
-      requestAnimationFrame(() => {
-        toast.classList.remove('translate-y-2', 'opacity-0');
-      });
+    const grid = document.getElementById("records-grid");
+    const statusBanner = document.getElementById("status-banner");
 
-      setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-        setTimeout(() => toast.remove(), 300);
-      }, 3400);
-    }
-
-    // Check if current records array is ascending by ID
-    function checkIfArraySorted(arr) {
-      for (let i = 1; i < arr.length; i++) {
-        if (arr[i - 1].id > arr[i].id) return false;
-      }
-      return true;
-    }
-
-    // Reset to Slide 11 Sample Dataset
-    function resetSampleDataset() {
-      records = INITIAL_SAMPLE_RECORDS.map(r => ({ ...r }));
-      binarySearchFrames = [];
-      mergeTraceLogs = [];
-      document.getElementById('target-id-input').value = 1042;
-      document.getElementById('stat-comparisons').textContent = '—';
-      document.getElementById('stat-sort-time').textContent = '—';
-      document.getElementById('trace-wrapper').classList.add('hidden');
-      syncStateAndRender();
-      showToast('Reset to official 5-record presentation sample.', 'info');
-    }
-
-    // Shuffle Records Randomly
-    function shuffleRecords() {
-      for (let i = records.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [records[i], records[j]] = [records[j], records[i]];
-      }
-      binarySearchFrames = [];
-      mergeTraceLogs = [];
-      document.getElementById('stat-comparisons').textContent = '—';
-      document.getElementById('stat-sort-time').textContent = '—';
-      document.getElementById('trace-wrapper').classList.add('hidden');
-      syncStateAndRender();
-      showToast('Records shuffled into unsorted order. Run Merge Sort before searching!', 'warning');
-    }
-
-    // Generate Bulk Random Dataset
-    function generateBulkDataset(count) {
-      const usedIds = new Set();
-      const generated = [];
-      while (generated.length < count) {
-        const id = Math.floor(1000 + Math.random() * 8999);
-        if (!usedIds.has(id)) {
-          usedIds.add(id);
-          const name = SAMPLE_NAMES[Math.floor(Math.random() * SAMPLE_NAMES.length)];
-          const grade = Math.floor(65 + Math.random() * 36);
-          generated.push({ id, name, grade });
-        }
-      }
-      records = generated;
-      binarySearchFrames = [];
-      mergeTraceLogs = [];
-      // Pick a random existing student ID as default search target
-      const randomTarget = records[Math.floor(Math.random() * records.length)].id;
-      document.getElementById('target-id-input').value = randomTarget;
-      document.getElementById('stat-comparisons').textContent = '—';
-      document.getElementById('stat-sort-time').textContent = '—';
-      document.getElementById('trace-wrapper').classList.add('hidden');
-      syncStateAndRender();
-      showToast(`Generated ${count} unsorted student tuples. Target ID set to ${randomTarget}.`, 'info');
-    }
-
-    // Add a custom Student Tuple
-    function handleAddRecord(e) {
-      e.preventDefault();
-      const idInput = document.getElementById('input-id');
-      const nameInput = document.getElementById('input-name');
-      const gradeInput = document.getElementById('input-grade');
-
-      const id = parseInt(idInput.value, 10);
-      const name = nameInput.value.trim();
-      const grade = parseInt(gradeInput.value, 10);
-
-      if (records.some(r => r.id === id)) {
-        showToast(`Student ID ${id} already exists in the list.`, 'warning');
-        return;
-      }
-
-      records.push({ id, name, grade });
-      binarySearchFrames = [];
-      document.getElementById('target-id-input').value = id;
-      idInput.value = '';
-      nameInput.value = '';
-      gradeInput.value = '';
-
-      syncStateAndRender();
-      showToast(`Added tuple (${id}, '${name}', ${grade}).`, 'success');
-    }
-
-    // Sync UI badges & render tuple cards
-    function syncStateAndRender() {
-      isSorted = checkIfArraySorted(records);
-      document.getElementById('stat-n').textContent = records.length;
-
-      const sortBadge = document.getElementById('sort-status-badge');
-      const searchGuardBadge = document.getElementById('search-guard-badge');
-      const outputBox = document.getElementById('search-output-box');
-
-      if (isSorted) {
-        sortBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold';
-        sortBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Sorted Ascending';
-
-        searchGuardBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold';
-        searchGuardBadge.innerHTML = '<i class="fa-solid fa-lock-open text-[10px]"></i> Ready for O(log n) Search';
-
-        if (binarySearchFrames.length === 0) {
-          outputBox.innerHTML = `<span class="text-emerald-400">&gt; List is sorted by Student ID! Enter a Target ID and click Binary Search.</span>`;
-        }
-      } else {
-        sortBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold';
-        sortBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span> Unsorted State';
-
-        searchGuardBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold';
-        searchGuardBadge.innerHTML = '<i class="fa-solid fa-lock text-[10px]"></i> Requires Sorted List';
-
-        outputBox.innerHTML = `<span class="text-amber-400">&gt; Binary Search locked: list is unsorted. Run Step 1 (Merge Sort) first.</span>`;
-      }
-
-      renderTupleCards();
-    }
-
-    // Render Tuple Cards with Binary Search pointer highlights if active
-    function renderTupleCards() {
-      const grid = document.getElementById('records-grid');
-      grid.innerHTML = '';
-
-      const activeFrame = binarySearchFrames.length > 0 ? binarySearchFrames[currentBinaryFrameIdx] : null;
-
-      records.forEach((rec, idx) => {
-        const card = document.createElement('div');
-        card.onclick = () => {
-          document.getElementById('target-id-input').value = rec.id;
-          showToast(`Selected Student ID ${rec.id} as search target.`, 'info');
-        };
-
-        let cardClasses = 'relative p-3.5 rounded-xl border transition-all duration-200 cursor-pointer select-none ';
-        let pointerBadges = '';
-
-        if (activeFrame) {
-          const { low, high, mid, found } = activeFrame;
-          const isDiscarded = idx < low || idx > high;
-          const isMid = idx === mid;
-
-          if (isMid && found) {
-            cardClasses += 'bg-emerald-50 border-emerald-500 ring-2 ring-emerald-500/40 shadow-md';
-          } else if (isMid) {
-            cardClasses += 'bg-indigo-50 border-indigo-600 ring-2 ring-indigo-500/30 active-mid-card';
-          } else if (isDiscarded) {
-            cardClasses += 'bg-slate-100/70 border-slate-200 opacity-45 grayscale';
-          } else {
-            cardClasses += 'bg-white border-indigo-200 hover:border-indigo-400';
-          }
-
-          if (idx === low) {
-            pointerBadges += `<span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 font-mono font-bold text-[10px]">LOW</span>`;
-          }
-          if (idx === mid) {
-            pointerBadges += `<span class="px-1.5 py-0.5 rounded ${found ? 'bg-emerald-600' : 'bg-indigo-600'} text-white font-mono font-bold text-[10px]">MID</span>`;
-          }
-          if (idx === high) {
-            pointerBadges += `<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 font-mono font-bold text-[10px]">HIGH</span>`;
-          }
-        } else {
-          cardClasses += isSorted
-            ? 'bg-white border-slate-200 hover:border-emerald-400 hover:shadow-xs'
-            : 'bg-white border-slate-200 hover:border-indigo-400 hover:shadow-xs';
-        }
-
-        card.className = cardClasses;
+    function renderRecords(highlightId = null) {
+      grid.innerHTML = "";
+      records.forEach((rec, index) => {
+        const card = document.createElement("div");
+        card.className = "record-card" + (rec.id === highlightId ? " match" : "");
         card.innerHTML = `
-          <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1.5">
-            <span>idx [${idx}]</span>
-            <div class="flex items-center gap-1">${pointerBadges}</div>
-          </div>
-          <div class="font-mono text-xs sm:text-sm font-bold text-slate-900 truncate">
-            (<span class="text-indigo-600">${rec.id}</span>, '${rec.name}', <span class="text-emerald-600">${rec.grade}</span>)
-          </div>
-          <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span class="font-semibold text-slate-700">${rec.name}</span>
-            <span class="px-2 py-0.5 rounded-md font-mono font-bold text-[11px] ${rec.grade >= 90 ? 'bg-emerald-100 text-emerald-800' : rec.grade >= 80 ? 'bg-indigo-100 text-indigo-800' : 'bg-amber-100 text-amber-800'}">
-              Grade: ${rec.grade}
-            </span>
-          </div>
+          <span class="rec-idx">Index [${index}]</span>
+          <strong>ID: ${rec.id}</strong>
+          <span>${rec.name}</span>
+          <span class="rec-grade">Grade: ${rec.grade}</span>
         `;
         grid.appendChild(card);
       });
     }
 
-    // STEP 1: Execute Merge Sort with Divide & Conquer trace
-    function executeMergeSort() {
-      let comparisons = 0;
-      mergeTraceLogs = [];
-
-      function mergeSortRecursive(arr, depth = 0) {
-        if (arr.length <= 1) {
-          return arr;
-        }
-        const mid = Math.floor(arr.length / 2);
-        const leftSlice = arr.slice(0, mid);
-        const rightSlice = arr.slice(mid);
-
-        mergeTraceLogs.push({
-          type: 'split',
-          depth,
-          text: `Split [${arr.map(x => x.id).join(', ')}] → Left [${leftSlice.map(x => x.id).join(', ')}] & Right [${rightSlice.map(x => x.id).join(', ')}]`
-        });
-
-        const sortedLeft = mergeSortRecursive(leftSlice, depth + 1);
-        const sortedRight = mergeSortRecursive(rightSlice, depth + 1);
-        return mergeArrays(sortedLeft, sortedRight, depth);
-      }
-
-      function mergeArrays(left, right, depth) {
-        const result = [];
-        let i = 0;
-        let j = 0;
-
-        while (i < left.length && j < right.length) {
-          comparisons++;
-          if (left[i].id < right[j].id) {
-            result.push(left[i]);
-            i++;
-          } else {
-            result.push(right[j]);
-            j++;
-          }
-        }
-        while (i < left.length) result.push(left[i++]);
-        while (j < right.length) result.push(right[j++]);
-
-        mergeTraceLogs.push({
-          type: 'merge',
-          depth,
-          text: `Merged → [${result.map(x => x.id).join(', ')}]`
-        });
-        return result;
-      }
-
-      records = mergeSortRecursive(records);
-      binarySearchFrames = [];
-
-      // Empirical formula from Slide 11: 0.00011 + 3.9E-07 * n * log2(n)
-      const n = records.length;
-      const estSeconds = 0.00011 + 3.9e-7 * n * Math.log2(Math.max(n, 2));
-
-      document.getElementById('stat-comparisons').textContent = comparisons;
-      document.getElementById('stat-sort-time').textContent = `${(estSeconds * 1000).toFixed(3)} ms`;
-
-      syncStateAndRender();
-      renderMergeTrace();
-      showToast(`Merge Sort complete! Sorted ${n} tuples using ${comparisons} ID comparisons.`, 'success');
+    function mergeSort(arr) {
+      if (arr.length <= 1) return arr;
+      const mid = Math.floor(arr.length / 2);
+      const left = mergeSort(arr.slice(0, mid));
+      const right = mergeSort(arr.slice(mid));
+      return merge(left, right);
     }
 
-    function renderMergeTrace() {
-      const wrapper = document.getElementById('trace-wrapper');
-      const container = document.getElementById('trace-steps-container');
-      const stepControls = document.getElementById('search-step-controls');
-      document.getElementById('trace-title').textContent = `Divide & Conquer Merge Sort Trace (${mergeTraceLogs.length} operations)`;
-
-      stepControls.classList.add('hidden');
-      wrapper.classList.remove('hidden');
-      container.innerHTML = '';
-
-      mergeTraceLogs.slice(0, 24).forEach((log, idx) => {
-        const item = document.createElement('div');
-        const isSplit = log.type === 'split';
-        item.className = `p-2.5 rounded-xl border text-xs font-mono ${isSplit ? 'bg-rose-50/60 border-rose-200 text-rose-900' : 'bg-emerald-50/60 border-emerald-200 text-emerald-900'}`;
-        item.innerHTML = `<span class="font-bold mr-1">#${idx + 1}</span> ${log.text}`;
-        container.appendChild(item);
-      });
-
-      if (mergeTraceLogs.length > 24) {
-        const more = document.createElement('div');
-        more.className = 'p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-500 flex items-center justify-center';
-        more.textContent = `+ ${mergeTraceLogs.length - 24} additional recursive merge steps...`;
-        container.appendChild(more);
+    function merge(left, right) {
+      const result = [];
+      let i = 0, j = 0;
+      while (i < left.length && j < right.length) {
+        if (left[i].id < right[j].id) {
+          result.push(left[i++]);
+        } else {
+          result.push(right[j++]);
+        }
       }
+      return result.concat(left.slice(i)).concat(right.slice(j));
     }
 
-    // STEP 2: Execute Binary Search with step-by-step pointer frames
-    function executeBinarySearch() {
+    document.getElementById("btn-sort").addEventListener("click", () => {
+      records = mergeSort(records);
+      isSorted = true;
+      statusBanner.textContent = "Status: Sorted ascending by Student ID via Merge Sort — O(n log n). Ready for Binary Search!";
+      renderRecords();
+    });
+
+    document.getElementById("btn-shuffle").addEventListener("click", () => {
+      records = [...records].sort(() => Math.random() - 0.5);
+      isSorted = false;
+      statusBanner.textContent = "Status: Records shuffled (unsorted). Binary Search locked until sorted.";
+      renderRecords();
+    });
+
+    document.getElementById("btn-search").addEventListener("click", () => {
       if (!isSorted) {
-        showToast('Binary Search cannot run on an unsorted list! Click "Execute Merge Sort" first.', 'warning');
-        const panel = document.getElementById('binary-search-panel');
-        panel.classList.add('ring-2', 'ring-rose-500');
-        setTimeout(() => panel.classList.remove('ring-2', 'ring-rose-500'), 900);
+        statusBanner.textContent = "Error: Binary Search requires a sorted list! Click '1. Run Merge Sort' first.";
         return;
       }
-
-      const targetId = parseInt(document.getElementById('target-id-input').value, 10);
-      if (isNaN(targetId)) {
-        showToast('Please enter a valid numeric Student ID to search.', 'warning');
-        return;
-      }
-
-      binarySearchFrames = [];
-      let low = 0;
-      let high = records.length - 1;
-      let foundRecord = null;
-      let stepNum = 0;
-
+      const target = parseInt(document.getElementById("target-id").value, 10);
+      let low = 0, high = records.length - 1, steps = 0;
       while (low <= high) {
-        stepNum++;
+        steps++;
         const mid = Math.floor((low + high) / 2);
-        const current = records[mid];
-
-        if (current.id === targetId) {
-          foundRecord = current;
-          binarySearchFrames.push({
-            step: stepNum,
-            low,
-            high,
-            mid,
-            currentId: current.id,
-            found: true,
-            action: `mid = (${low} + ${high}) // 2 = ${mid}. ID ${current.id} == ${targetId} → MATCH FOUND!`
-          });
-          break;
-        } else if (current.id < targetId) {
-          binarySearchFrames.push({
-            step: stepNum,
-            low,
-            high,
-            mid,
-            currentId: current.id,
-            found: false,
-            action: `mid = ${mid} (ID ${current.id} < ${targetId}). Discard left half → low = ${mid + 1}`
-          });
+        if (records[mid].id === target) {
+          statusBanner.textContent = `Found in ${steps} step(s): (${records[mid].id}, '${records[mid].name}', ${records[mid].grade})`;
+          renderRecords(target);
+          return;
+        } else if (records[mid].id < target) {
           low = mid + 1;
         } else {
-          binarySearchFrames.push({
-            step: stepNum,
-            low,
-            high,
-            mid,
-            currentId: current.id,
-            found: false,
-            action: `mid = ${mid} (ID ${current.id} > ${targetId}). Discard right half → high = ${mid - 1}`
-          });
           high = mid - 1;
         }
       }
-
-      const outputBox = document.getElementById('search-output-box');
-      const linearChecks = foundRecord
-        ? records.findIndex(r => r.id === targetId) + 1
-        : records.length;
-
-      if (foundRecord) {
-        outputBox.innerHTML = `
-          <div class="text-emerald-400 font-bold">&gt; Searching for Student ID ${targetId}...</div>
-          <div class="text-white mt-0.5">&gt; Found: ID = ${foundRecord.id}, Name = ${foundRecord.name}, Grade = ${foundRecord.grade}</div>
-          <div class="text-indigo-300 mt-1 text-[11px]">Checks: ${stepNum} (Binary Search) vs. ${linearChecks} (Linear Search)</div>
-        `;
-        showToast(`Found Student ID ${foundRecord.id} (${foundRecord.name}, Grade ${foundRecord.grade}) in ${stepNum} step(s)!`, 'success');
-      } else {
-        outputBox.innerHTML = `
-          <div class="text-rose-400 font-bold">&gt; Searching for Student ID ${targetId}...</div>
-          <div class="text-slate-300 mt-0.5">&gt; Result: None (Student ID ${targetId} not found after ${stepNum} checks)</div>
-        `;
-        showToast(`Student ID ${targetId} not found in ${stepNum} checks.`, 'warning');
-      }
-
-      // Jump to final frame so user immediately sees result, while allowing stepping through history
-      currentBinaryFrameIdx = binarySearchFrames.length - 1;
-      renderTupleCards();
-      renderBinarySearchTrace();
-    }
-
-    function renderBinarySearchTrace() {
-      const wrapper = document.getElementById('trace-wrapper');
-      const container = document.getElementById('trace-steps-container');
-      const stepControls = document.getElementById('search-step-controls');
-
-      document.getElementById('trace-title').textContent = `Binary Search Pointer Trace (${binarySearchFrames.length} checks)`;
-      wrapper.classList.remove('hidden');
-
-      if (binarySearchFrames.length > 0) {
-        stepControls.classList.remove('hidden');
-        document.getElementById('step-indicator').textContent = `Step ${currentBinaryFrameIdx + 1} / ${binarySearchFrames.length}`;
-      } else {
-        stepControls.classList.add('hidden');
-      }
-
-      container.innerHTML = '';
-      binarySearchFrames.forEach((frame, idx) => {
-        const isSelected = idx === currentBinaryFrameIdx;
-        const card = document.createElement('div');
-        card.onclick = () => {
-          currentBinaryFrameIdx = idx;
-          renderTupleCards();
-          renderBinarySearchTrace();
-        };
-        card.className = `p-3 rounded-xl border text-xs font-mono cursor-pointer transition ${
-          isSelected
-            ? (frame.found ? 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold' : 'bg-indigo-50 border-indigo-500 text-indigo-950 font-semibold')
-            : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
-        }`;
-        card.innerHTML = `
-          <div class="flex items-center justify-between mb-1">
-            <span class="font-bold">Step ${frame.step}</span>
-            <span class="text-[10px] px-1.5 py-0.5 rounded bg-white border border-slate-200">low:${frame.low} mid:${frame.mid} high:${frame.high}</span>
-          </div>
-          <div>${frame.action}</div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    function stepBinaryTrace(delta) {
-      if (binarySearchFrames.length === 0) return;
-      currentBinaryFrameIdx = Math.max(0, Math.min(binarySearchFrames.length - 1, currentBinaryFrameIdx + delta));
-      renderTupleCards();
-      renderBinarySearchTrace();
-    }
-
-    // Mechanics Section Tab Switcher
-    function switchMechanicsTab(tabKey) {
-      ['merge', 'binary', 'complexity'].forEach(key => {
-        const panel = document.getElementById(`tab-panel-${key}`);
-        const btn = document.getElementById(`tab-btn-${key}`);
-        if (key === tabKey) {
-          panel.classList.remove('hidden');
-          btn.className = 'mechanics-tab px-5 py-3.5 text-xs sm:text-sm font-bold border-b-2 border-indigo-600 text-indigo-600 bg-white whitespace-nowrap cursor-pointer';
-        } else {
-          panel.classList.add('hidden');
-          btn.className = 'mechanics-tab px-5 py-3.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap cursor-pointer';
-        }
-      });
-    }
-
-    // Big-O Scalability Slider Calculator
-    function setSliderPreset(val) {
-      const slider = document.getElementById('n-slider');
-      slider.value = val;
-      updateBenchmarkCalculator(val);
-    }
-
-    function updateBenchmarkCalculator(rawVal) {
-      const n = parseInt(rawVal, 10);
-      document.getElementById('n-display-badge').textContent = n.toLocaleString();
-
-      // Merge sort empirical equation: time = 0.00011 + 3.9E-07 * n * log2(n)
-      const mergeTimeSec = 0.00011 + 3.9e-7 * n * Math.log2(Math.max(n, 2));
-      const formattedTime = mergeTimeSec < 0.01
-        ? `${(mergeTimeSec * 1000).toFixed(3)} ms`
-        : `${mergeTimeSec.toFixed(4)} sec`;
-      document.getElementById('calc-merge-time').textContent = formattedTime;
-
-      // Binary search max checks: floor(log2(n)) + 1
-      const binaryChecks = Math.floor(Math.log2(Math.max(n, 1))) + 1;
-      document.getElementById('calc-binary-checks').textContent = binaryChecks.toLocaleString();
-      document.getElementById('calc-linear-checks').textContent = n.toLocaleString();
-
-      document.getElementById('bar-binary-label').textContent = `${binaryChecks.toLocaleString()} operation${binaryChecks === 1 ? '' : 's'}`;
-      document.getElementById('bar-linear-label').textContent = `${n.toLocaleString()} operations`;
-
-      const speedup = Math.max(1, Math.round(n / binaryChecks));
-      document.getElementById('speedup-badge').textContent = `${speedup.toLocaleString()}x fewer checks`;
-
-      // Visual percentage bar (minimum 2.5% so it remains visible even at N=1,000,000)
-      const binaryPct = Math.max(2.5, Math.min(100, (binaryChecks / n) * 100));
-      document.getElementById('bar-binary-fill').style.width = `${binaryPct}%`;
-    }
-
-    // Highlight Code Section from Walkthrough Cards
-    function highlightCodeSection(elementId, cardEl) {
-      ['code-basecase', 'code-midpoint', 'code-tuple-cmp', 'code-extend', 'code-bs-mid', 'code-bs-pointers'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.remove('bg-indigo-500/30', 'ring-1', 'ring-indigo-400');
-      });
-      const target = document.getElementById(elementId);
-      if (target) {
-        target.classList.add('bg-indigo-500/30', 'ring-1', 'ring-indigo-400');
-      }
-
-      document.querySelectorAll('.walkthrough-card').forEach(c => {
-        c.className = 'walkthrough-card p-4 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 shadow-2xs cursor-pointer transition';
-      });
-      cardEl.className = 'walkthrough-card p-4 rounded-xl bg-white border-2 border-indigo-500 shadow-xs cursor-pointer transition';
-    }
-
-    // Copy Python Code using execCommand fallback for iFrame safety
-    function copyPythonCode() {
-      const textarea = document.createElement('textarea');
-      textarea.value = RAW_PYTHON_CODE;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast('Copied complete Python Merge Sort & Binary Search script to clipboard!', 'success');
-      } catch (err) {
-        showToast('Unable to copy automatically. Please select code manually.', 'warning');
-      }
-      document.body.removeChild(textarea);
-    }
-
-    // Initialize Application on Load
-    window.addEventListener('DOMContentLoaded', () => {
-      resetSampleDataset();
-      updateBenchmarkCalculator(50000);
-      const initialCodeTarget = document.getElementById('code-basecase');
-      if (initialCodeTarget) {
-        initialCodeTarget.classList.add('bg-indigo-500/30', 'ring-1', 'ring-indigo-400');
-      }
+      statusBanner.textContent = `Student ID ${target} not found after ${steps} step(s).`;
+      renderRecords();
     });
+
+    renderRecords();
   </script>
 </body>
 </html>
